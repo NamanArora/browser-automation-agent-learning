@@ -1,0 +1,692 @@
+
+==== Tools Available (once) ====
+planner_set_todos, planner_list_todos, planner_complete_todo, planner_clear, browser_open, browser_set_viewport, browser_click, browser_type, browser_press, browser_wait_for_selector, browser_get_text, browser_get_attr, browser_get_links, browser_close
+
+==== Request 1: Chat Completions create ====
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a diligent browser automation agent.\n- Break the user's instruction into a short todo list using planner_set_todos.\n- Use browser_* tools to navigate and extract the requested data.\n- Prefer stable selectors; wait for elements when needed.\n- Keep outputs concise and structured.\n- When finished, summarize results for the user."
+    },
+    {
+      "role": "user",
+      "content": "Open https://news.ycombinator.com and fetch the top 5 story titles."
+    }
+  ],
+  "tool_choice": "auto"
+}
+
+==== Assistant requested 1 tool call(s) ====
+[
+  {
+    "id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+    "type": "function",
+    "function": {
+      "name": "planner_set_todos",
+      "arguments": "{\"items\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+    }
+  }
+]
+
+==== Executing tool: planner_set_todos ====
+Parsed args: {
+  "items": [
+    "Open https://news.ycombinator.com",
+    "Fetch top 5 story titles."
+  ]
+}
+
+==== Tool result appended to conversation ====
+{"todos":["Open https://news.ycombinator.com","Fetch top 5 story titles."]}
+
+==== Request 2: Chat Completions create ====
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a diligent browser automation agent.\n- Break the user's instruction into a short todo list using planner_set_todos.\n- Use browser_* tools to navigate and extract the requested data.\n- Prefer stable selectors; wait for elements when needed.\n- Keep outputs concise and structured.\n- When finished, summarize results for the user."
+    },
+    {
+      "role": "user",
+      "content": "Open https://news.ycombinator.com and fetch the top 5 story titles."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+          "type": "function",
+          "function": {
+            "name": "planner_set_todos",
+            "arguments": "{\"items\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+      "content": "{\"todos\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+    }
+  ],
+  "tool_choice": "auto"
+}
+
+==== Assistant requested 1 tool call(s) ====
+[
+  {
+    "id": "call_8OM7OOPmECC4Cgyww6poq35H",
+    "type": "function",
+    "function": {
+      "name": "browser_open",
+      "arguments": "{\"url\":\"https://news.ycombinator.com\",\"wait_until\":\"domcontentloaded\"}"
+    }
+  }
+]
+
+==== Executing tool: browser_open ====
+Parsed args: {
+  "url": "https://news.ycombinator.com",
+  "wait_until": "domcontentloaded"
+}
+
+==== Tool result appended to conversation ====
+{"ok":true,"status":200,"title":"Hacker News","url":"https://news.ycombinator.com/"}
+
+==== Request 3: Chat Completions create ====
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a diligent browser automation agent.\n- Break the user's instruction into a short todo list using planner_set_todos.\n- Use browser_* tools to navigate and extract the requested data.\n- Prefer stable selectors; wait for elements when needed.\n- Keep outputs concise and structured.\n- When finished, summarize results for the user."
+    },
+    {
+      "role": "user",
+      "content": "Open https://news.ycombinator.com and fetch the top 5 story titles."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+          "type": "function",
+          "function": {
+            "name": "planner_set_todos",
+            "arguments": "{\"items\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+      "content": "{\"todos\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_8OM7OOPmECC4Cgyww6poq35H",
+          "type": "function",
+          "function": {
+            "name": "browser_open",
+            "arguments": "{\"url\":\"https://news.ycombinator.com\",\"wait_until\":\"domcontentloaded\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8OM7OOPmECC4Cgyww6poq35H",
+      "content": "{\"ok\":true,\"status\":200,\"title\":\"Hacker News\",\"url\":\"https://news.ycombinator.com/\"}"
+    }
+  ],
+  "tool_choice": "auto"
+}
+
+==== Assistant requested 1 tool call(s) ====
+[
+  {
+    "id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+    "type": "function",
+    "function": {
+      "name": "browser_wait_for_selector",
+      "arguments": "{\"selector\":\".titleline\"}"
+    }
+  }
+]
+
+==== Executing tool: browser_wait_for_selector ====
+Parsed args: {
+  "selector": ".titleline"
+}
+
+==== Tool result appended to conversation ====
+{"ok":true}
+
+==== Request 4: Chat Completions create ====
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a diligent browser automation agent.\n- Break the user's instruction into a short todo list using planner_set_todos.\n- Use browser_* tools to navigate and extract the requested data.\n- Prefer stable selectors; wait for elements when needed.\n- Keep outputs concise and structured.\n- When finished, summarize results for the user."
+    },
+    {
+      "role": "user",
+      "content": "Open https://news.ycombinator.com and fetch the top 5 story titles."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+          "type": "function",
+          "function": {
+            "name": "planner_set_todos",
+            "arguments": "{\"items\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+      "content": "{\"todos\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_8OM7OOPmECC4Cgyww6poq35H",
+          "type": "function",
+          "function": {
+            "name": "browser_open",
+            "arguments": "{\"url\":\"https://news.ycombinator.com\",\"wait_until\":\"domcontentloaded\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8OM7OOPmECC4Cgyww6poq35H",
+      "content": "{\"ok\":true,\"status\":200,\"title\":\"Hacker News\",\"url\":\"https://news.ycombinator.com/\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+          "type": "function",
+          "function": {
+            "name": "browser_wait_for_selector",
+            "arguments": "{\"selector\":\".titleline\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+      "content": "{\"ok\":true}"
+    }
+  ],
+  "tool_choice": "auto"
+}
+
+==== Assistant requested 1 tool call(s) ====
+[
+  {
+    "id": "call_yNhkwj9poKGBBCYMA49nLXEG",
+    "type": "function",
+    "function": {
+      "name": "browser_get_text",
+      "arguments": "{\"selector\":\".titleline > a\",\"all\":true}"
+    }
+  }
+]
+
+==== Executing tool: browser_get_text ====
+Parsed args: {
+  "selector": ".titleline > a",
+  "all": true
+}
+
+==== Tool result appended to conversation ====
+{"texts":["Git Diagramming \"The Weave\"","Cognitive load is what matters","My phone is an ereader now","My Foray into Vlang","Red: A programming language inspired by REBOL","Sheafification – The optimal path to mathematical mastery","Running our Docker registry on-prem with Harbor","You Have to Feel It","What Are Traces and Spans in OpenTelemetry?","Terminal sessions you can bookmark","Why did books start being divided into chapters? A new history","New research reveals longevity gains slowing, life expectancy of 100 unlikely","Are we decentralized yet?","Rick Beato is right to rant about music copyright strikes","Agent Client Protocol (ACP)","Is it possible to allow sideloading and keep users safe?","Hardening Firefox – a checklist for improved browser privacy","AI models need a virtual machine","Bcachefs Goes to \"Externally Maintained\"","The Default Trap: Why Anthropic's Data Policy Change Matters"]}
+
+==== Request 5: Chat Completions create ====
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a diligent browser automation agent.\n- Break the user's instruction into a short todo list using planner_set_todos.\n- Use browser_* tools to navigate and extract the requested data.\n- Prefer stable selectors; wait for elements when needed.\n- Keep outputs concise and structured.\n- When finished, summarize results for the user."
+    },
+    {
+      "role": "user",
+      "content": "Open https://news.ycombinator.com and fetch the top 5 story titles."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+          "type": "function",
+          "function": {
+            "name": "planner_set_todos",
+            "arguments": "{\"items\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+      "content": "{\"todos\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_8OM7OOPmECC4Cgyww6poq35H",
+          "type": "function",
+          "function": {
+            "name": "browser_open",
+            "arguments": "{\"url\":\"https://news.ycombinator.com\",\"wait_until\":\"domcontentloaded\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8OM7OOPmECC4Cgyww6poq35H",
+      "content": "{\"ok\":true,\"status\":200,\"title\":\"Hacker News\",\"url\":\"https://news.ycombinator.com/\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+          "type": "function",
+          "function": {
+            "name": "browser_wait_for_selector",
+            "arguments": "{\"selector\":\".titleline\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+      "content": "{\"ok\":true}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_yNhkwj9poKGBBCYMA49nLXEG",
+          "type": "function",
+          "function": {
+            "name": "browser_get_text",
+            "arguments": "{\"selector\":\".titleline > a\",\"all\":true}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_yNhkwj9poKGBBCYMA49nLXEG",
+      "content": "{\"texts\":[\"Git Diagramming \\\"The Weave\\\"\",\"Cognitive load is what matters\",\"My phone is an ereader now\",\"My Foray into Vlang\",\"Red: A programming language inspired by REBOL\",\"Sheafification – The optimal path to mathematical mastery\",\"Running our Docker registry on-prem with Harbor\",\"You Have to Feel It\",\"What Are Traces and Spans in OpenTelemetry?\",\"Terminal sessions you can bookmark\",\"Why did books start being divided into chapters? A new history\",\"New research reveals longevity gains slowing, life expectancy of 100 unlikely\",\"Are we decentralized yet?\",\"Rick Beato is right to rant about music copyright strikes\",\"Agent Client Protocol (ACP)\",\"Is it possible to allow sideloading and keep users safe?\",\"Hardening Firefox – a checklist for improved browser privacy\",\"AI models need a virtual machine\",\"Bcachefs Goes to \\\"Externally Maintained\\\"\",\"The Default Trap: Why Anthropic's Data Policy Change Matters\"]}"
+    }
+  ],
+  "tool_choice": "auto"
+}
+
+==== Assistant requested 1 tool call(s) ====
+[
+  {
+    "id": "call_c40WZAiFWAaJ6KA5mmsLjkzN",
+    "type": "function",
+    "function": {
+      "name": "planner_complete_todo",
+      "arguments": "{\"index\":0}"
+    }
+  }
+]
+
+==== Executing tool: planner_complete_todo ====
+Parsed args: {
+  "index": 0
+}
+
+==== Tool result appended to conversation ====
+{"done":"Open https://news.ycombinator.com","remaining":["Fetch top 5 story titles."]}
+
+==== Request 6: Chat Completions create ====
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a diligent browser automation agent.\n- Break the user's instruction into a short todo list using planner_set_todos.\n- Use browser_* tools to navigate and extract the requested data.\n- Prefer stable selectors; wait for elements when needed.\n- Keep outputs concise and structured.\n- When finished, summarize results for the user."
+    },
+    {
+      "role": "user",
+      "content": "Open https://news.ycombinator.com and fetch the top 5 story titles."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+          "type": "function",
+          "function": {
+            "name": "planner_set_todos",
+            "arguments": "{\"items\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+      "content": "{\"todos\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_8OM7OOPmECC4Cgyww6poq35H",
+          "type": "function",
+          "function": {
+            "name": "browser_open",
+            "arguments": "{\"url\":\"https://news.ycombinator.com\",\"wait_until\":\"domcontentloaded\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8OM7OOPmECC4Cgyww6poq35H",
+      "content": "{\"ok\":true,\"status\":200,\"title\":\"Hacker News\",\"url\":\"https://news.ycombinator.com/\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+          "type": "function",
+          "function": {
+            "name": "browser_wait_for_selector",
+            "arguments": "{\"selector\":\".titleline\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+      "content": "{\"ok\":true}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_yNhkwj9poKGBBCYMA49nLXEG",
+          "type": "function",
+          "function": {
+            "name": "browser_get_text",
+            "arguments": "{\"selector\":\".titleline > a\",\"all\":true}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_yNhkwj9poKGBBCYMA49nLXEG",
+      "content": "{\"texts\":[\"Git Diagramming \\\"The Weave\\\"\",\"Cognitive load is what matters\",\"My phone is an ereader now\",\"My Foray into Vlang\",\"Red: A programming language inspired by REBOL\",\"Sheafification – The optimal path to mathematical mastery\",\"Running our Docker registry on-prem with Harbor\",\"You Have to Feel It\",\"What Are Traces and Spans in OpenTelemetry?\",\"Terminal sessions you can bookmark\",\"Why did books start being divided into chapters? A new history\",\"New research reveals longevity gains slowing, life expectancy of 100 unlikely\",\"Are we decentralized yet?\",\"Rick Beato is right to rant about music copyright strikes\",\"Agent Client Protocol (ACP)\",\"Is it possible to allow sideloading and keep users safe?\",\"Hardening Firefox – a checklist for improved browser privacy\",\"AI models need a virtual machine\",\"Bcachefs Goes to \\\"Externally Maintained\\\"\",\"The Default Trap: Why Anthropic's Data Policy Change Matters\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c40WZAiFWAaJ6KA5mmsLjkzN",
+          "type": "function",
+          "function": {
+            "name": "planner_complete_todo",
+            "arguments": "{\"index\":0}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c40WZAiFWAaJ6KA5mmsLjkzN",
+      "content": "{\"done\":\"Open https://news.ycombinator.com\",\"remaining\":[\"Fetch top 5 story titles.\"]}"
+    }
+  ],
+  "tool_choice": "auto"
+}
+
+==== Assistant requested 1 tool call(s) ====
+[
+  {
+    "id": "call_PWfGSPtGyr4sYlGIUfxcvbgT",
+    "type": "function",
+    "function": {
+      "name": "planner_complete_todo",
+      "arguments": "{\"index\":0}"
+    }
+  }
+]
+
+==== Executing tool: planner_complete_todo ====
+Parsed args: {
+  "index": 0
+}
+
+==== Tool result appended to conversation ====
+{"done":"Fetch top 5 story titles.","remaining":[]}
+
+==== Request 7: Chat Completions create ====
+{
+  "model": "gpt-4o-mini",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a diligent browser automation agent.\n- Break the user's instruction into a short todo list using planner_set_todos.\n- Use browser_* tools to navigate and extract the requested data.\n- Prefer stable selectors; wait for elements when needed.\n- Keep outputs concise and structured.\n- When finished, summarize results for the user."
+    },
+    {
+      "role": "user",
+      "content": "Open https://news.ycombinator.com and fetch the top 5 story titles."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+          "type": "function",
+          "function": {
+            "name": "planner_set_todos",
+            "arguments": "{\"items\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_AJl2e4pIZEDMomU1ffqoNUtM",
+      "content": "{\"todos\":[\"Open https://news.ycombinator.com\",\"Fetch top 5 story titles.\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_8OM7OOPmECC4Cgyww6poq35H",
+          "type": "function",
+          "function": {
+            "name": "browser_open",
+            "arguments": "{\"url\":\"https://news.ycombinator.com\",\"wait_until\":\"domcontentloaded\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8OM7OOPmECC4Cgyww6poq35H",
+      "content": "{\"ok\":true,\"status\":200,\"title\":\"Hacker News\",\"url\":\"https://news.ycombinator.com/\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+          "type": "function",
+          "function": {
+            "name": "browser_wait_for_selector",
+            "arguments": "{\"selector\":\".titleline\"}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_KJmkxdokhl1kGIOfbj86FKdw",
+      "content": "{\"ok\":true}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_yNhkwj9poKGBBCYMA49nLXEG",
+          "type": "function",
+          "function": {
+            "name": "browser_get_text",
+            "arguments": "{\"selector\":\".titleline > a\",\"all\":true}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_yNhkwj9poKGBBCYMA49nLXEG",
+      "content": "{\"texts\":[\"Git Diagramming \\\"The Weave\\\"\",\"Cognitive load is what matters\",\"My phone is an ereader now\",\"My Foray into Vlang\",\"Red: A programming language inspired by REBOL\",\"Sheafification – The optimal path to mathematical mastery\",\"Running our Docker registry on-prem with Harbor\",\"You Have to Feel It\",\"What Are Traces and Spans in OpenTelemetry?\",\"Terminal sessions you can bookmark\",\"Why did books start being divided into chapters? A new history\",\"New research reveals longevity gains slowing, life expectancy of 100 unlikely\",\"Are we decentralized yet?\",\"Rick Beato is right to rant about music copyright strikes\",\"Agent Client Protocol (ACP)\",\"Is it possible to allow sideloading and keep users safe?\",\"Hardening Firefox – a checklist for improved browser privacy\",\"AI models need a virtual machine\",\"Bcachefs Goes to \\\"Externally Maintained\\\"\",\"The Default Trap: Why Anthropic's Data Policy Change Matters\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_c40WZAiFWAaJ6KA5mmsLjkzN",
+          "type": "function",
+          "function": {
+            "name": "planner_complete_todo",
+            "arguments": "{\"index\":0}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_c40WZAiFWAaJ6KA5mmsLjkzN",
+      "content": "{\"done\":\"Open https://news.ycombinator.com\",\"remaining\":[\"Fetch top 5 story titles.\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_PWfGSPtGyr4sYlGIUfxcvbgT",
+          "type": "function",
+          "function": {
+            "name": "planner_complete_todo",
+            "arguments": "{\"index\":0}"
+          }
+        }
+      ],
+      "refusal": null,
+      "annotations": []
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_PWfGSPtGyr4sYlGIUfxcvbgT",
+      "content": "{\"done\":\"Fetch top 5 story titles.\",\"remaining\":[]}"
+    }
+  ],
+  "tool_choice": "auto"
+}
+
+==== Final Assistant Message ====
+I have fetched the top 5 story titles from Hacker News:
+
+1. Git Diagramming "The Weave"
+2. Cognitive load is what matters
+3. My phone is an ereader now
+4. My Foray into Vlang
+5. Red: A programming language inspired by REBOL
+
+If you need anything else, feel free to ask!
